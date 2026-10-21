@@ -1,8 +1,10 @@
 Welcome to the Traffix wiki design page!
 
 # Design
+
 ## User Stories & Acceptance
-<!-- # User Stories & Acceptance Criteria
+
+# User Stories & Acceptance Criteria
 
 ## Context
 This section lists the user stories for Traffix, our parking lot management simulator, and the acceptance criteria we'll use to check that each one works. Stories come from our proposal personas (Dr. Imani, Bartholomew) and Lab 2. Each story is tagged Now, Next or Later to match our prioritization, and the Now stories make up the MVP.
@@ -42,7 +44,7 @@ As a parking lot operator, I want to see the live status of every spot so that I
 - Given 50% or fewer spots are open, When I view the lot, Then it's marked as congested.
 
 ### US-7: Park away from other cars (Later)
-As a driver who wants space around my car, I want to find a spot with no cars beside it so that my car is less likely to get damaged.
+As a driver who wants space around my car, I want to find a spot with no cars beside it so that I car is less likely to get damaged.
 - Given the lot is less than 50% full, When I request a spot, Then I'm shown spots with no cars in the spots on either side.
 - Given no such spot exists, When I request a spot, Then I'm shown the nearest open spot instead.
 
@@ -53,9 +55,12 @@ As a driver who wants space around my car, I want to find a spot with no cars be
 
 ## Next Steps
 - [ ] Confirm which Now stories are in the first build (<owner>, <date>)
-- [ ] Add acceptance criteria for ticketing drivers who ignore guide lights (<owner>, <date>) -->
+- [ ] Add acceptance criteria for ticketing drivers who ignore guide lights (<owner>, <date>)
+
+
 ## Architecture & Components
-<!-- # Architecture & Components
+
+# Architecture & Components
 
 ## 1. System Overview
 
@@ -66,33 +71,26 @@ The system consists of a user interface, parking search and map component, reser
 ## 2. Main System Components
 
 ### 2.1 User Interface
-
 The user interface is the part of the application that drivers interact with. It allows users to enter their destination, view available parking spaces, check parking details, and make or cancel reservations.
 
 ### 2.2 Parking Search and Map Component
-
 This component helps drivers find parking spaces near their destinations. It displays parking locations and, where data is available, information about availability, distance, estimated travel time, and prices. Users can use this information to select a suitable parking space.
 
 ### 2.3 Reservation Management Component
-
 This component manages temporary parking reservations. It allows users to reserve an available space for a limited period. The system must check that a space is still available before confirming a reservation. Once confirmed, the space should be unavailable to other users for the reservation period. Expired or cancelled reservations should release the space.
 
 ### 2.4 Notification Component
-
 This component informs users about important reservation updates, including successful bookings, cancellations, expiration, and changes in availability. Notifications help drivers respond when their selected parking space is no longer available.
 
 ### 2.5 Backend Services
-
 The backend processes requests from the user interface and coordinates the parking search, reservation, and notification components. It applies the application's rules, checks availability, and communicates with the database.
 
 ### 2.6 Database
-
 The database stores information needed by the application, including parking locations, space availability, reservation details, and relevant user information. The backend reads and updates this information when users search for or reserve parking spaces.
 
 ## 3. Component Interactions
 
 The components interact in the following way:
-
 1. A driver enters a destination through the user interface.
 2. The parking search component requests suitable parking information from the backend.
 3. The backend retrieves the relevant information from the database and returns available parking options.
@@ -102,7 +100,6 @@ The components interact in the following way:
 7. If a reservation expires or is cancelled, the system releases the space so another driver can reserve it.
 
 ## 4. Key Architectural Considerations
-
 - **Reliability:** The system should avoid confirming the same parking space to multiple drivers.
 - **Usability:** Parking information and reservation steps should be simple and clear.
 - **Scalability:** The design should allow additional parking locations and users to be supported as the application grows.
@@ -110,23 +107,23 @@ The components interact in the following way:
 - **Availability accuracy:** Parking information should be updated when reliable availability data is available. If live data is unavailable, the application should clearly communicate the limitations.
 
 ## 5. Assumptions and Dependencies
-
 The application depends on having parking-location and availability information. Map and navigation services may be required to display parking locations and provide directions. Real-time availability and notifications will depend on the data sources and services available to the project.
 
 ## 6. Next Steps
-
 - [ ] Confirm the system components with the project team.
 - [ ] Agree on the programming languages, frameworks, and database to be used.
 - [ ] Confirm which mapping and navigation services the application will use.
 - [ ] Review how parking reservations, availability updates, and notifications will work together.
 - [ ] Check that the architecture aligns with the team's user stories and acceptance criteria.
 - [ ] Review and update this document based on feedback from team members.
-- [ ] Commit the completed `Architecture.md` file and submit a pull request for review. -->
+- [ ] Commit the completed `Architecture.md` file and submit a pull request for review.
+
+
 ## Data & Content
-<!-- # Data & Content
+
+# Data & Content
 
 ## Context
-
 This section describes the data and content needed for dynamic4Traffix, a parking lot management software simulator. The system will represent parking spaces, vehicles, parking sessions, and parking availability to help simulate how a parking lot operates.
 
 ## Content
@@ -160,17 +157,18 @@ This section describes the data and content needed for dynamic4Traffix, a parkin
 - The data structures and storage method will depend on the implementation selected by the development team.
 
 ## Decisions (if any)
-
 - The proposed core data entities are Parking Spaces, Vehicles, and Parking Sessions — owner: Development Team, date: October 20, 2026.
 - The team will confirm the final data structures and required vehicle information based on the project requirements.
 
 ## Next Steps
-
 - [ ] Confirm the required data fields and features with the team (owner: Development Team, due date: TBD).
 - [ ] Agree on the data structures and how parking availability will be updated (owner: Development Team, due date: TBD).
-- [ ] Review this document through a GitHub Pull Request (owner: Document Author, due date: TBD). -->
+- [ ] Review this document through a GitHub Pull Request (owner: Document Author, due date: TBD).
+
+
 ## Risks & Constraints
-<!-- # Risk Constraints
+
+# Risk Constraints
 
 This document outlines the core operational risks, system constraints, and functional boundaries for The Dynamic 4 parking management and guidance system (CS1161 Lab 2).
 
@@ -180,13 +178,13 @@ This document outlines the core operational risks, system constraints, and funct
 
 The parking assistance system operates under strict environmental and technical boundaries to ensure safety, reliability, and fairness:
 
-* **Lot Congestion Threshold (50% Rule):** 
-  * **Low Congestion (<50% full):** The system displays a comprehensive grid of all empty spots and allows drivers flexibility in choosing their location, including options for premium or isolated parking away from adjacent vehicles.
-  * **High Congestion (>50% full):** The system automatically switches logic to active guidance, utilizing physical guide lights to route drivers directly to the nearest available open space to minimize circling and traffic blockages.
-* **Real-Time Latency Limit:** 
-  * The system MUST update spot status and redirect the driver within **5 seconds** if their target spot is taken, because outdated information causes more circling and congestion.
-* **Accessibility and Priority Constraints:** 
-  * Accessible (disabled) parking spaces are restricted, and the app allows users to register as disabled to direct them to the nearest accessible spot, or the closest regular spot if none are free.
+- **Lot Congestion Threshold (50% Rule):**  
+  - **Low Congestion (<50% full):** The system displays a comprehensive grid of all empty spots and allows drivers flexibility in choosing their location, including options for premium or isolated parking away from adjacent vehicles.
+  - **High Congestion (>50% full):** The system automatically switches logic to active guidance, utilizing physical guide lights to route drivers directly to the nearest available open space to minimize circling and traffic blockages.
+- **Real-Time Latency Limit:**  
+  - The system MUST update spot status and redirect the driver within **5 seconds** if their target spot is taken, because outdated information causes more circling and congestion.
+- **Accessibility and Priority Constraints:**  
+  - Accessible (disabled) parking spaces are restricted, and the app allows users to register as disabled to direct them to the nearest accessible spot, or the closest regular spot if none are free.
 
 ---
 
@@ -196,7 +194,7 @@ The parking assistance system operates under strict environmental and technical 
 | :--- | :--- | :--- | :--- |
 | **Data Latency / Outdated Status** | Outdated information causes more circling and congestion when a target spot is taken. | High (Causes driver frustration, circling, and gridlock) | Implement a strict 5-second timeout rule to update spot status and redirect the driver if their target spot is taken. |
 | **Enforcement & Compliance Failure** | Vehicles park outside a guided spot or in an accessible spot without registration. | Medium-High (Degrades system reliability and fairness) | Flag vehicles parked outside a guided spot or in an accessible spot without registration so they can be ticketed, keeping the guidance system reliable and protecting accessible spots. |
-| **Peak Load Congestion** | High-volume events (e.g., when so many people are there on the first Saturday of the month) overwhelm available lot capacity. | High (Complete gridlock and prolonged search times) | Transition automatically to showing available parking spots during peak periods and guiding users along designated paths. |
+| **Peak Load Congestion** | High-volume events overwhelm available lot capacity. | High (Complete gridlock and prolonged search times) | Transition automatically to showing available parking spots during peak periods and guiding users along designated paths. |
 | **Hardware / Sensor Failure** | Grid display or LED guide lights fail to register vehicle presence accurately. | Medium (Loss of automated routing trust) | Fallback to user-selected destination choices via the mobile app interface and peer-reviewed routing patterns. |
 
 ---
@@ -210,4 +208,3 @@ To maintain the integrity of the guidance system, the following operational prot
 ## Next Steps
 - [ ] Finalize the 5-second timeout rule for spot updates and dynamic guide light rerouting (Yusuf, 2026-11-02)
 - [ ] Complete the prototype frames and test peer feedback implementation (Beverly, 2026-11-04)
-``` -->
