@@ -170,8 +170,6 @@ This section describes the data and content needed for dynamic4Traffix, a parkin
 
 # Risk Constraints
 
-This document outlines the core operational risks, system constraints, and functional boundaries for The Dynamic 4 parking management and guidance system (CS1161 Lab 2).
-
 ---
 
 ## 1. System Constraints & Operational Limits
