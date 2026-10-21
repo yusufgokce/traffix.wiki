@@ -1,1 +1,10 @@
-Welcome to the traffix wiki!
+Welcome to the Traffix wiki home page!
+
+## Design
+- [User Stories & Acceptance](./Design#user-stories--acceptance)
+- [Architecture & Components](./Design#architecture--components)
+- [Data & Content](./Design#data--content)
+- [Risks & Constraints](./Design#risks--constraints)
+
+## Proposal
+TBD (Placeholder)
