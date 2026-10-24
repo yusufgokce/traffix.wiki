@@ -7,4 +7,4 @@ Welcome to the Traffix wiki home page!
 - [Risks & Constraints](./Design#risks--constraints)
 
 ## Proposal
-TBD (Placeholder)
+[Project Update.pdf](https://github.com/user-attachments/files/33897185/Project.Update.pdf)
