@@ -7,4 +7,6 @@ Welcome to the Traffix wiki home page!
 - [Risks & Constraints](./Design#risks--constraints)
 
 ## Proposal
+
+## Project Updates
 [Project Update.pdf](https://github.com/user-attachments/files/33897185/Project.Update.pdf)
