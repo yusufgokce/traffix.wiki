@@ -9,4 +9,5 @@ Welcome to the Traffix wiki home page!
 ## Proposal
 
 ## Project Updates
-[Project Update.pdf](https://github.com/user-attachments/files/33897185/Project.Update.pdf)
+- Week 5 update [Project Update.pdf](https://github.com/user-attachments/files/33897185/Project.Update.pdf)
+- Week 7 update [Project Update week 7 — CSSD1161 (1).pdf](https://github.com/user-attachments/files/34510059/Project.Update.week.7.CSSD1161.1.pdf)
